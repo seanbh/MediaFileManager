@@ -1,7 +1,7 @@
 ﻿/*****ALWAYS SET THE VARIABLES BELOW THIS LINE********/
-string videoDirectoryPath = @$"F:\Pictures\2026";
-string photoDirectoryPath = $@"F:\Pictures\2026";
-ProcessType processType = ProcessType.PicturesByMonth;
+string videoDirectoryPath = @$"C:\Users\seanh\Pictures\Video Projects\Fall";
+string photoDirectoryPath = $@"C:\Users\seanh\Pictures\Video Projects\Fall";
+ProcessType processType = ProcessType.FixDatesOnly;
 /******ALWAYS SET THE VARIABLES ABOVE THIS LINE********/
 
 /*****SET THESE BELOW IF EndOfYear IS SELECTED********/
