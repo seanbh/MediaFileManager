@@ -48,6 +48,7 @@ public class YearInPhotos()
         Console.ResetColor();
 
         int copiedCount = 0;
+        int skippedCount = 0;
         int volumeCounter = 0; // Counter for files in current volume
         int currentVolume = 1; // Current volume
         const long minFileSize = 25 * 1024; // 250 KB in bytes
@@ -101,6 +102,7 @@ public class YearInPhotos()
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine($"Skipped (less than {minuteInterval} minutes since previous): {files[idx]}");
+                        skippedCount++;
                         Console.ResetColor();
                     }
                 }
@@ -108,6 +110,7 @@ public class YearInPhotos()
                 {
                     Console.ForegroundColor = ConsoleColor.Yellow;
                     Console.WriteLine($"Skipped (too small): {files[idx]} ({FormatFileSize(fileInfo.Length)})");
+                    skippedCount++;
                     Console.ResetColor();
                 }
             }
@@ -121,6 +124,7 @@ public class YearInPhotos()
 
         Console.ForegroundColor = ConsoleColor.Magenta;
         Console.WriteLine($"Total files copied: {copiedCount}");
+        Console.WriteLine($"Total files skipped: {skippedCount}");
         Console.ResetColor();
     }
 
