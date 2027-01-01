@@ -1,7 +1,7 @@
 ﻿/*****ALWAYS SET THE VARIABLES BELOW THIS LINE********/
-string videoDirectoryPath = @$"C:\Users\seanh\Pictures\Video Projects\Fall";
-string photoDirectoryPath = $@"C:\Users\seanh\Pictures\Video Projects\Fall";
-ProcessType processType = ProcessType.FixDatesOnly;
+string videoDirectoryPath = @$"C:\Users\seanh\Pictures\Video Projects\Stage\THESE_HAVE_BEEN_COMBINED_INTO_MPEGS\2026";
+string photoDirectoryPath = $@"F:\Pictures\2026";
+ProcessType processType = ProcessType.YearInPhotos;
 /******ALWAYS SET THE VARIABLES ABOVE THIS LINE********/
 
 /*****SET THESE BELOW IF EndOfYear IS SELECTED********/
@@ -9,11 +9,12 @@ int year = 2026; // you still have to change vacation dates manually
 // Define the date ranges for deletion
 var vacationDates = new List<Tuple<DateTime, DateTime>>()
 {
-    new(new(year, 5, 30), new(year, 6, 7))
+    new(new(year, 5, 30), new(year, 6, 7)),
+    new(new(year, 11, 13), new(year, 11, 15))
 };
 /******SET THESE ABOVE IF EndOfYear IS SELECTED********/
 
-string googleZipFileName = "Photos-3-001 (4).zip"; // Set this if GoogleZip is selected
+string googleZipFileName = "Photos-1-001 (1).zip"; // Set this if GoogleZip is selected
 
 /*****SET THESE BELOW IF RenameFiles IS SELECTED********/
 string[] renameFilesPaths = new[]
@@ -69,7 +70,7 @@ switch (processType)
         new GoogleZip().ProcessGoogleZip(videoDirectoryPath, photoDirectoryPath, googleZipFileName);
         break;
     case ProcessType.YearInPhotos:
-        new YearInPhotos().Process(photoDirectoryPath, skip: 1, minuteInterval: 2, dryRun: true);
+        new YearInPhotos().Process(photoDirectoryPath, skip: 1, minuteInterval: 2, dryRun: false);
         break;
     case ProcessType.RenameFiles:
         new RenameFiles().RenameFilesInPaths(renameFilesPaths, fileReplacements);
